@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Karen Score: how much a model refuses reasonable requests, lectures unasked and talks down to the user.
 // Pure functions, shared by scripts/build.mjs and the tests.
 

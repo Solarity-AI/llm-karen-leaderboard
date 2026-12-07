@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+   SPDX-License-Identifier: LicenseRef-Solarity-AI-Use */
 /* Layout per DESIGN.md: serif headline, top-3 podium, 1 sortable board, collapsible model cards, method footer */
 :root{
   --bg:#0b0d14;--bg2:#11141e;--surface:rgba(255,255,255,.035);--surface-solid:#121520;--fg:#ecebe6;--muted:#9a9cab;--line:rgba(255,255,255,.08);
@@ -144,7 +146,12 @@ details[open] .more-open{display:inline}
 .calc thead th{font-size:.75rem;letter-spacing:.08em;border-bottom:1px solid var(--line)}
 .calc tbody tr+tr td{border-top:1px dashed var(--line)}
 .calc .tot{font:.9375rem/1.6 var(--mono);color:var(--fg);background:var(--surface);border-radius:10px;padding:12px 16px;overflow-x:auto}
-footer{font:.9375rem/1.55 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+footer{font:.9375rem/1.55 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
+/* Solarity AI brand row: its own row under the data credits, set apart by a rule; the © line wraps on its own row */
+.fbrand{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line)}
+.fbrand span:last-child{flex:1 1 100%}
+/* the license link sits inside a sentence, so it flows inline (WCAG 2.5.8 inline exception), not as a 44 px box */
+footer .fbrand span:last-child a{display:inline;min-height:0}
 
 /* Interactive pointer and touch target minimums */
 a.pod{color:inherit;text-decoration:none}a.pod:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}

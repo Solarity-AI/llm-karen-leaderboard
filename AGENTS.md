@@ -1,3 +1,6 @@
+# LLM Karen Leaderboard, by Solarity AI
+Built and maintained by Solarity AI LLC (https://solarityai.com). © 2026 Solarity AI LLC. Free to use under the Solarity AI Use License (LICENSE).
+
 # Rules for AI agents
 
 Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js`, `index.html`, `model.html` and
@@ -42,13 +45,15 @@ then rename); a rerun on the same UTC day with the same prompts version and judg
 | `data/reports/<date>/` | the research reports the data came from: add a new dated folder (unzip or copy it in with the shell), never edit an old one; `.claude/settings.json` denies Edit and Write there |
 | `data/karen-test/` | the own test's prompts and its OpenRouter model ids |
 | `scripts/` | score, build, ingest, guard, serve, karen-test; `og-template.html` is the share image source |
-| `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` |
+| `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` (with a corner Solarity AI mark) |
+| `docs/assets/` | Solarity AI logo (`solarity-ai-logo.png`, `solarity-ai-mark.png`) and the 1280×640 GitHub social preview from `scripts/social-preview-template.html` |
+| `llms.txt`, `CITATION.cff`, `TRADEMARKS.md` | publisher facts for crawlers, citation metadata, trademark terms |
 | `qa/catalog.md` | QA catalog: stories (`S-`), tasks (`T-`) and cases (`QA-`), plus a before → after table per run |
 | `docs/research-prompt.md` | the deep research prompt that produces a report |
 
 `data.js` is 1 generated line of ~69 KB: query it with the command above instead of reading it.
 
-Tests (`tests/`, `node:test`, no browser): `score` (formula), `ingest`, `guard`, `karen-test` (fake fetch), `data`
+Tests (`tests/`, `node:test`, no browser): `brand` (attribution, SPDX headers), `score` (formula), `ingest`, `guard`, `karen-test` (fake fetch), `data`
 (the built `data.js`), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow file list),
 `serve` (the local server on a free port) and `ui` (1 test per `QA-<n>` case; reads the page files as text and runs `data.js` in `node:vm` via
 `tests/helpers.mjs`).
@@ -76,6 +81,7 @@ Tests (`tests/`, `node:test`, no browser): `score` (formula), `ingest`, `guard`,
 - Never type an arrow character in a page file: the self-hosted fonts lack them, so draw it with `.arrow-l` /
   `.arrow-r` (DESIGN.md Rules; test QA-59).
 - No npm dependencies: Node built-ins only, in the app, the scripts and the tests.
+- Every new `.js`, `.mjs`, `.css` or `.html` file starts with the 2 SPDX lines (`tests/brand.test.mjs`); `data.js` is exempt.
 
 ## Shipping
 

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this leaderboard, please cite it as below."
+title: "LLM Karen Leaderboard"
+type: software
+authors:
+  - name: "Solarity AI LLC"
+    website: "https://solarityai.com"
+repository-code: "https://github.com/Solarity-AI/llm-karen-leaderboard"
+url: "https://solarity-ai.github.io/llm-karen-leaderboard/"
+abstract: "The flagship models of the 10 most popular AI companies, ranked by a Karen Score built from sourced benchmarks of refusals of reasonable requests, unasked lecturing and condescension."
+keywords:
+  - llm
+  - leaderboard
+  - over-refusal
+  - ai-safety

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Loads a deep research report into data/models.json, refusing any number without a source.
 // Run: npm run ingest -- <report.md | report.json>   (a .md file: its last ```json block is used)
 import { readFileSync, writeFileSync } from "node:fs";

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 if(typeof BOARD==="undefined"||typeof calcBlock==="undefined"){document.getElementById("rows").innerHTML=`<tr><td colspan="9" class="empty" role="alert">The score data did not load. Reload the page; if this keeps happening, the site is being updated.</td></tr>`;throw new Error("data.js or render.js missing")}
 
 document.getElementById("upd").textContent=date(ASOF);

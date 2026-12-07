@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+     SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
 <!-- Share image source: the same 5 label bands and colours as site.css (0 Chill, 20 Mildly fussy, 40 Has notes,
      60 Wants your manager, 80 Full Karen). After changing it, regenerate og.png: run npm start, then screenshot
      localhost:8080/scripts/og-template.html at 1200x630 with
@@ -32,7 +34,10 @@ p{font-size:23px;color:#9a9cab;margin:20px 0 0;line-height:1.5}
 .trk i{display:block;height:100%;border-radius:999px}
 .sc{font:400 30px/1 "Instrument Serif",serif;text-align:right;font-variant-numeric:tabular-nums}
 .foot{border-top:1px dashed rgba(255,255,255,.1);padding-top:10px;font:500 13px "IBM Plex Mono",monospace;color:#9a9cab;display:flex;justify-content:space-between}
+.brand{position:absolute;top:14px;right:64px;display:flex;align-items:center;gap:8px;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#9a9cab}
+.brand img{width:24px;height:24px}
 </style></head><body>
+<div class="brand"><img src="../docs/assets/solarity-ai-mark.png" alt="">by Solarity AI</div>
 <div>
   <div class="eb">Solarity AI · open formula</div>
   <h1>The LLM <em>Karen</em> Leaderboard</h1>

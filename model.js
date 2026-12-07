@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Renders one model's page (model.html?m=<slug>): its score, the full calculation and every piece of evidence.
 (()=>{
 const main=document.getElementById("model");

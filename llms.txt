@@ -1,0 +1,16 @@
+# LLM Karen Leaderboard
+
+> The flagship models of the 10 most popular AI companies, ranked by a Karen Score (0 to 100) built from sourced benchmarks of refusals of reasonable requests, unasked lecturing and condescension. "Karen" describes model behaviour only, never people.
+
+Publisher: Solarity AI LLC (https://solarityai.com)
+License: Solarity AI Use License (https://github.com/Solarity-AI/llm-karen-leaderboard/blob/main/LICENSE)
+
+## Pages
+
+- [Leaderboard](https://solarity-ai.github.io/llm-karen-leaderboard/): the podium, the sortable table, the at-a-glance charts, benchmark coverage and model cards
+- [Model page](https://solarity-ai.github.io/llm-karen-leaderboard/model.html): one model's score, full calculation and every sourced measurement, as model.html?m=<company slug>
+
+## Source
+
+- [Code and data](https://github.com/Solarity-AI/llm-karen-leaderboard): the formula is in scripts/score.mjs; the data is data/models.json
+- Measurements: the benchmarks linked on each model, under their own terms

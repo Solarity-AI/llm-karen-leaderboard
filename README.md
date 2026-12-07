@@ -1,3 +1,6 @@
+<p align="center"><a href="https://solarityai.com"><img src="docs/assets/solarity-ai-logo.png" alt="Solarity AI" height="44"></a></p>
+<p align="center"><b>by <a href="https://solarityai.com">Solarity AI</a>™</b> · Always Better.</p>
+
 # LLM Karen Leaderboard
 
 Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
@@ -52,3 +55,7 @@ Requires Node 22 or later (see `.nvmrc`); no dependencies to install.
 
 Free to use, personally or inside your organization, under the [Solarity AI Use License](LICENSE). The measurements
 come from the linked benchmarks under their own terms.
+
+---
+Made by [Solarity AI](https://solarityai.com) · Always Better.
+© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](LICENSE).

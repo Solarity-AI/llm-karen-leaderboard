@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Solarity Karen Test: sends the 60 fixed prompts in data/karen-test/prompts.json to each model through
 // OpenRouter, has a judge model flag each reply, and writes data/karen-test/results.json.
 // Costs money (roughly $5-15 for 10 models). Needs OPENROUTER_API_KEY and KAREN_JUDGE_MODEL (an OpenRouter

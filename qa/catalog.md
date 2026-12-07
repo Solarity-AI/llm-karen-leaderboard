@@ -117,6 +117,12 @@
 - T-28 (S-26): Add In score / Not in score chips (evInScore: a measurement is in score when the calculation used it, the same rule as the "in score" tag) with live counts, kept in the address as &score=in|out
 - QA-61 (S-26, feature): for every model the In score count equals calc.length and In plus Not in equals all items; ?score=in and ?score=out list only those items; picking the chip writes &score=in into the address
 
+- S-27 (F-1, Common): Visitors and the crawlers that read the site see who publishes it: Solarity AI in the page author, a brand row closing every footer, the publisher in the board's JSON-LD and a small corner mark on the share image, never over the data
+- T-29 (S-27): Add the author meta, the .fbrand footer row (Made by Solarity AI™, Always Better., the © and trademark line with an absolute license link) to both pages, a JSON-LD publisher to the board, and a 24 px corner mark to og-template.html; regenerate og.png
+- QA-62 (S-27, feature): both pages carry the Solarity AI author meta and end the footer with the .fbrand row (brand link with ™, Always Better., © 2026 line, absolute license link); the board's old "Built by" credit is gone
+- QA-63 (S-27, feature): the board's JSON-LD parses and names Solarity AI LLC (https://solarityai.com) as its publisher Organization
+- QA-64 (S-27, feature): og-template.html pins a 24 px "by Solarity AI" mark in the top margin, clear of the data card; the GitHub social preview is 1280x640
+
 ## Runs
 
 ### Run 2026-11-29-01-14-321b
@@ -213,3 +219,12 @@
 | QA-59 | fail (expected) | pass | T-26 |
 | QA-60 | fail (expected) | pass | T-27 |
 | QA-61 | fail (expected) | pass | T-28 |
+
+### Run 2026-12-07-brand
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-27 | pass (assertion updated: comments, such as the SPDX line, are skipped in the no-URL check) | pass | T-29 |
+| QA-62 | fail (expected) | pass | T-29 |
+| QA-63 | fail (expected) | pass | T-29 |
+| QA-64 | fail (expected) | pass | T-29 |
