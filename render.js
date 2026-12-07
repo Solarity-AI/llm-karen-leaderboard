@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Shared rendering for the leaderboard (app.js) and the model pages (model.js). Loaded after data.js.
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?esc(u):"#";

@@ -37,7 +37,8 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
 6. Benchmark coverage matrix.
 7. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
    its source link, incidents (marked anecdotal), self-reported numbers, notes.
-8. Method, then footer with sources.
+8. Method, then footer with sources; its last row (`.fbrand`, set apart by a rule) is the Solarity AI brand line:
+   "Made by Solarity AI™", "Always Better.", then the © and trademark line on its own row. Both pages.
 9. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
    link, model name, score with label and a 0–100 band meter (5 segments, its band lit, a pin at the score; dashed
    when unscored), the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts), the 10-model

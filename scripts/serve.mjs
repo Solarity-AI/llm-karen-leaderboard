@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Serves the site locally with the same files GitHub Pages serves. Run: npm start
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";

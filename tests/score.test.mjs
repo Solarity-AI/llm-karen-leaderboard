@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { scoreAll, label, WEIGHTS, MIN_BENCHMARKS } from "../scripts/score.mjs";

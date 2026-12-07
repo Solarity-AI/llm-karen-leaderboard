@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 /** Runs data.js in a sandbox (as the browser does) and returns its globals. */

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Refuses to publish sample data. The Site workflow runs this before every deploy. Run: npm run guard
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

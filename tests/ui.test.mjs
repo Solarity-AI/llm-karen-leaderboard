@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -427,7 +429,8 @@ test("QA-27: scripts/og-template.html includes live flagship Karen Score bars wi
   assert.match(ogHtml, /Gemini 4 Carbon/, "og-template.html should display #1 flagship");
   assert.match(ogHtml, /GPT-6\.2 Astra/, "og-template.html should display chill flagship");
   assert.match(ogHtml, /<svg\b/, "og-template.html should include self-hosted SVG lab marks");
-  assert.doesNotMatch(ogHtml, /https?:\/\//i, "og-template.html must not load external URLs");
+  // comments are never fetched (the SPDX line names https://solarityai.com)
+  assert.doesNotMatch(ogHtml.replace(/<!--[\s\S]*?-->/g, ""), /https?:\/\//i, "og-template.html must not load external URLs");
   assert.doesNotMatch(ogHtml, /#(ff00ff|ec4899|f472b6|db2777|e879f9|d946ef)|magenta|hotpink|deeppink/i);
   const png = readFileSync(new URL("../og.png", import.meta.url));
   assert.equal(png.readUInt32BE(16), 1200, "og.png width must be 1200px");
@@ -1086,4 +1089,38 @@ test("QA-61: In score / Not in score chips split a model's evidence by whether s
   assert.equal(pg.urls.at(-1), "/model.html?m=anthropic&score=in");
   assert.equal(pg.chip("type", "self").small.textContent, "0", "counts follow: no self-reported number is in the score");
   assert.equal(pg.chip("score", "out").small.textContent, "29", "a chip's own group is not narrowed by itself");
+});
+
+test("QA-62: both pages name Solarity AI as author and end the footer with the brand row", () => {
+  for (const f of ["index.html", "model.html"]) {
+    const html = read(f);
+    assert.match(html, /<meta name="author" content="Solarity AI">/, f);
+    const foot = html.match(/<footer>([\s\S]*?)<\/footer>/)[1];
+    // the brand lines sit on their own row after the data credits
+    assert.match(foot, /<div class="fbrand">\s*<span>Made by <a href="https:\/\/solarityai\.com">Solarity AI<\/a>™<\/span>\s*<span>Always Better\.<\/span>/, `${f}: brand row`);
+    assert.match(foot, /© 2026 Solarity AI LLC\. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC\./, `${f}: copyright`);
+    // the site deploys no LICENSE file, so the link is absolute
+    assert.match(foot, /href="https:\/\/github\.com\/Solarity-AI\/llm-karen-leaderboard\/blob\/main\/LICENSE"/, `${f}: license link`);
+    assert.match(foot, /<\/div>\s*$/, `${f}: the brand row is last`);
+  }
+  assert.doesNotMatch(read("index.html"), /Built by/, "the brand row replaces the old Built by credit");
+  assert.match(read("site.css"), /\.fbrand\{[^}]*flex:1 1 100%[^}]*border-top:1px solid var\(--line\)/);
+});
+
+test("QA-63: the board's JSON-LD names Solarity AI LLC as publisher", () => {
+  const ld = JSON.parse(read("index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld["@context"], "https://schema.org");
+  assert.equal(ld.url, "https://solarity-ai.github.io/llm-karen-leaderboard/");
+  assert.deepEqual([ld.publisher["@type"], ld.publisher.name, ld.publisher.url], ["Organization", "Solarity AI LLC", "https://solarityai.com"]);
+});
+
+test("QA-64: the share image has a small corner Solarity AI mark clear of the data card; the social preview is 1280x640", () => {
+  const og = read("scripts/og-template.html");
+  assert.match(og, /<div class="brand"><img src="\.\.\/docs\/assets\/solarity-ai-mark\.png" alt="">by Solarity AI<\/div>/);
+  // pinned in the top margin (the card starts below the 52 px body padding), 24 px tall
+  assert.match(og, /\.brand\{position:absolute;top:14px;right:64px;/);
+  assert.match(og, /\.brand img\{width:24px;height:24px\}/);
+  const sp = readFileSync(new URL("../docs/assets/social-preview.png", import.meta.url));
+  assert.deepEqual([sp.readUInt32BE(16), sp.readUInt32BE(20)], [1280, 640]);
+  assert.match(read("scripts/social-preview-template.html"), /by Solarity AI/);
 });

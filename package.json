@@ -1,5 +1,12 @@
 {
   "name": "llm-karen-leaderboard",
+  "description": "The flagship models of the 10 most popular AI companies, ranked by Karen Score: refusals, lecturing and condescension.",
+  "author": {
+    "name": "Solarity AI LLC",
+    "url": "https://solarityai.com"
+  },
+  "homepage": "https://solarity-ai.github.io/llm-karen-leaderboard/",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
   "scripts": {
