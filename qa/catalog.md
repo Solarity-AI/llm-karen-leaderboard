@@ -122,6 +122,12 @@
 - QA-62 (S-27, feature): both pages carry the Solarity AI author meta and end the footer with the .fbrand row (brand link with ™, Always Better., © 2026 line, absolute license link); the board's old "Built by" credit is gone
 - QA-63 (S-27, feature): the board's JSON-LD parses and names Solarity AI LLC (https://solarityai.com) as its publisher Organization
 - QA-64 (S-27, feature): og-template.html pins a 24 px "by Solarity AI" mark in the top margin, clear of the data card; the GitHub social preview is 1280x640
+- S-28 (F-1, Occasional): Screen reader users and visitors who open a bad link get pages that hold together: every control's spoken name starts with its visible words, headings descend in order, a long unknown model link wraps instead of widening the page, and the In score tag follows the scoring rule
+- T-30 (S-28): Fix the 4 page bugs from the 2026-12-07 QA run (#121): the no-data sort button keeps its visible text as its name (its aria-labels dropped, sr-only ", not sortable"), sr-only h2s "Score breakdown" and "Field comparison" on the model page, overflow-wrap:anywhere on both slug echoes, and evInScore skips non-numeric values
+- QA-65 (S-28, regression): model.html?m=<300 x> renders the not-found sentence as .nf-sub, and site.css breaks #m-org and .nf-sub anywhere, so the page never overflows (#122)
+- QA-66 (S-28, regression): the disabled Condescension sort button reads "Condescension no data yet, not sortable" from its own text: app.js sets no aria-label and drops index.html's "Sort by" one, while sortable buttons keep theirs (#123)
+- QA-67 (S-28, regression): on model.html?m=google, meta and openai every heading is at most 1 level below the one before, starting from the h1 (#124)
+- QA-68 (S-28, regression): evInScore marks a non-numeric measurement not in score and the next numeric row of the same benchmark and metric in score, as scripts/score.mjs does (#125)
 
 ## Runs
 
@@ -228,3 +234,13 @@
 | QA-62 | fail (expected) | pass | T-29 |
 | QA-63 | fail (expected) | pass | T-29 |
 | QA-64 | fail (expected) | pass | T-29 |
+
+### Run 2026-12-07-qa-coverage
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-49 | pass (assertion updated: the field charts are found by their new h2, id h-field) | pass | T-30 |
+| QA-65 | fail (expected) | pass | T-30 |
+| QA-66 | fail (expected) | pass | T-30 |
+| QA-67 | fail (expected) | pass | T-30 |
+| QA-68 | fail (expected) | pass | T-30 |

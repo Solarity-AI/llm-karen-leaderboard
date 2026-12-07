@@ -21,21 +21,26 @@ export function validate(r) {
   if (!DATE.test(r.asOf || "")) errs.push("asOf must be a date like 2026-11-28.");
   const cs = r.companies;
   if (!Array.isArray(cs) || cs.length < 10) return [...errs, "companies must list at least 10 companies."];
+  const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+  const list = (v, w) => (v == null ? [] : Array.isArray(v) ? v : (errs.push(`${w}: must be a list.`), []));
   cs.forEach((c, i) => {
-    const at = `companies[${i}] (${c?.company || "no name"})`;
+    if (!isObj(c)) { errs.push(`companies[${i}]: must be an object with the company's data.`); return; }
+    const at = `companies[${i}] (${c.company || "no name"})`;
     if (c.rank !== i + 1) errs.push(`${at}: rank must be ${i + 1} (companies in rank order, no gaps).`);
     if (!c.company) errs.push(`${at}: company name missing.`);
     if (!c.flagship?.name) errs.push(`${at}: flagship.name missing.`);
     for (const part of ["overRefusal", "preachiness", "condescension"]) {
-      for (const [j, m] of (c.karen?.[part] || []).entries()) {
-        if (typeof m.value !== "number") continue;
+      for (const [j, m] of list(c.karen?.[part], `${at} karen.${part}`).entries()) {
         const w = `${at} karen.${part}[${j}]`;
+        if (!isObj(m)) { errs.push(`${w}: must be an object with a measurement.`); continue; }
+        if (typeof m.value !== "number") continue;
         if (!m.benchmark || !m.metric) errs.push(`${w}: benchmark and metric names are required.`);
         if (!m.modelTested) errs.push(`${w}: modelTested (exact version and mode) is required.`);
         if (typeof m.higherIsMoreKaren !== "boolean") errs.push(`${w}: higherIsMoreKaren must be true or false.`);
       }
     }
-    for (const [j, x] of (c.karen?.incidents || []).entries()) {
+    for (const [j, x] of list(c.karen?.incidents, `${at} karen.incidents`).entries()) {
+      if (!isObj(x)) { errs.push(`${at} karen.incidents[${j}]: must be an object with an incident.`); continue; }
       if (!URL_RE.test(x.source || "")) errs.push(`${at} karen.incidents[${j}]: an incident needs a https source link.`);
     }
     walk(c, at, errs);

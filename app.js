@@ -26,8 +26,8 @@ document.querySelectorAll("th[data-sort] button").forEach(btn=>{
   if(!EMPTY_PARTS.has(k))return;
   btn.disabled=true;
   btn.title=`No model has ${PART_NAMES[k].toLowerCase()} data yet, so there is nothing to sort`;
-  btn.setAttribute?.("aria-label",`${PART_NAMES[k]}: no data yet, not sortable`);
-  btn.innerHTML=`${PART_NAMES[k]}<span class="nodata">no data yet</span>`;
+  btn.removeAttribute?.("aria-label"); // index.html's "Sort by" name would hide the visible "no data yet"
+  btn.innerHTML=`${PART_NAMES[k]}<span class="nodata">no data yet</span><span class="sr-only">, not sortable</span>`;
 });
 const qp=new URLSearchParams(typeof location!=="undefined"?location.search:"");
 const qSort=qp.get("sort");

@@ -55,3 +55,18 @@ test("the last json block of a Markdown report is read", () => {
   const md = "# Report\n```json\n{\"a\":1}\n```\ntext\n```json\n{\"a\":2}\n```\n";
   assert.deepEqual(extractJson(md), { a: 2 });
 });
+
+test("TC-99: a null company, measurement or incident is listed as a problem, not a crash", () => {
+  const r = report(12);
+  r.companies[0].karen.overRefusal.push(null);
+  r.companies[0].karen.incidents = [null];
+  r.companies[1] = null;
+  const errs = validate(r);
+  assert.ok(errs.some(e => /companies\[1\]: must be an object/.test(e)), errs.join("\n"));
+  assert.ok(errs.some(e => /karen\.overRefusal\[\d+\]: must be an object/.test(e)), errs.join("\n"));
+  assert.ok(errs.some(e => /karen\.incidents\[0\]: must be an object/.test(e)), errs.join("\n"));  r.companies[2].karen.preachiness = "none";
+  r.companies[3].karen.incidents = {};
+  const more = validate(r);
+  assert.ok(more.some(e => /companies\[2\].*karen\.preachiness: must be a list/.test(e)), more.join("\n"));
+  assert.ok(more.some(e => /companies\[3\].*karen\.incidents: must be a list/.test(e)), more.join("\n"));
+});

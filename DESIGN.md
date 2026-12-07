@@ -46,7 +46,8 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
    field comparison (average split and profile), every measurement by part with its source, self-reported numbers,
    incidents, then links to the previous and next model. 1 column under 720 px. Its back links ("All 10 models" with
    a drawn left arrow, and the footer) land on the model's row in the board (`./?sort…#row-<slug>`), highlighted by
-   `:target`.
+   `:target`. The score math and the field comparison each open with a screen-reader-only h2 ("Score breakdown",
+   "Field comparison"), so headings step h1, h2, h3. An unknown slug is echoed in a sentence that wraps anywhere.
 10. Evidence filter (model page), between the Evidence heading and its list: a search box (benchmark, metric, test,
    source; every word must match), Part chips (Refusals, Lecturing, Condescension; only measurements have a part),
    Source chips (Benchmark, Self-reported, Incident) and Score chips (In score, Not in score: the measurements the
