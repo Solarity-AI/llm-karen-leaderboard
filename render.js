@@ -317,13 +317,13 @@ const EV_SCORE={in:"In score",out:"Not in score"};
 const EV_Q_MAX=100;
 const evNoFilter=()=>({part:"",type:"",score:"",q:""});
 /** Per measurement of b, whether scripts/score.mjs used it: its part, benchmark and metric have a b.calc row, it is not a
-    previous version, and it is the first such row (score.mjs counts a model once per benchmark). Same rule as the in-score tag. */
+    previous version, its value is a number, and it is the first such row (score.mjs counts a model once per benchmark). Same rule as the in-score tag. */
 const evInScore=b=>{
   const calcKeys=new Set((b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`));
   const seen=new Set();
   return (b.meas||[]).map(m=>{
     const k=`${m.part}|${m.benchmark}|${m.metric}`;
-    const on=!m.prev&&calcKeys.has(k)&&!seen.has(k);
+    const on=!m.prev&&typeof m.value==="number"&&calcKeys.has(k)&&!seen.has(k);
     if(on)seen.add(k);
     return on;
   });

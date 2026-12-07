@@ -233,7 +233,7 @@ const runIndexPage = (search = "") => {
     dataset: { sort: k },
     attrs: { "aria-sort": k === "score" ? "descending" : "none" },
     setAttribute(name, val) { this.attrs[name] = val; },
-    btn: { textContent: k, parentElement: null, addEventListener() {} },
+    btn: { textContent: k, parentElement: null, addEventListener() {}, removeAttribute(n) { (this.removed ||= []).push(n); } },
   }));
   ths.forEach(t => { t.btn.parentElement = t; });
   const ctx = {
@@ -719,7 +719,7 @@ test("QA-48: the leaderboard table comes right after the Top 3 podium, before th
 test("QA-49: a model page shows its own score math and benchmark coverage before the field comparison charts", () => {
   for (const slug of ["anthropic", "meta"]) {
     const html = runModelPage(`?m=${slug}`).els.model.innerHTML;
-    const pos = ['class="mswitch"', 'id="m-calc"', 'id="m-cov"', 'aria-label="Field comparison"', 'id="h-ev"', 'class="mnav"'].map(s => html.indexOf(s));
+    const pos = ['class="mswitch"', 'id="m-calc"', 'id="m-cov"', 'id="h-field"', 'id="h-ev"', 'class="mnav"'].map(s => html.indexOf(s));
     pos.forEach(p => assert.ok(p > 0, `?m=${slug} is missing a section`));
     assert.deepEqual([...pos].sort((a, b) => a - b), pos, `?m=${slug} must read switcher, score math, coverage, field charts, evidence, prev/next`);
   }
@@ -1123,4 +1123,38 @@ test("QA-64: the share image has a small corner Solarity AI mark clear of the da
   const sp = readFileSync(new URL("../docs/assets/social-preview.png", import.meta.url));
   assert.deepEqual([sp.readUInt32BE(16), sp.readUInt32BE(20)], [1280, 640]);
   assert.match(read("scripts/social-preview-template.html"), /by Solarity AI/);
+});
+
+test("QA-65: a long unknown ?m= slug wraps inside the not-found page instead of widening it", () => {
+  const { els } = runModelPage(`?m=${"x".repeat(300)}`);
+  assert.match(els.model.innerHTML, /<p class="sub nf-sub"/, "the not-found sentence that echoes the slug must carry .nf-sub");
+  assert.match(read("site.css"), /#m-org,\.nf-sub\{overflow-wrap:anywhere\}/, "both slug echoes must break anywhere");
+});
+
+test("QA-66: the no-data sort button's accessible name starts with its visible text (WCAG 2.5.3)", () => {
+  const { ths } = runIndexPage();
+  const btn = ths.find(t => t.dataset.sort === "condescension").btn;
+  assert.equal(btn.disabled, true);
+  assert.equal(btn.innerHTML, 'Condescension<span class="nodata">no data yet</span><span class="sr-only">, not sortable</span>');
+  assert.doesNotMatch(read("app.js"), /"aria-label",`\$\{PART_NAMES/, "an aria-label must not reword the visible text");
+  assert.deepEqual(btn.removed, ["aria-label"], "index.html's Sort by aria-label must be dropped, or it hides the visible text");
+  assert.equal(ths.find(t => t.dataset.sort === "preachiness").btn.removed, undefined, "sortable buttons keep their name");
+});
+
+test("QA-67: model page headings descend 1 level at a time from the h1, scored and unscored", () => {
+  for (const slug of ["google", "meta", "openai"]) {
+    const { els } = runModelPage(`?m=${slug}`);
+    let prev = 1;
+    for (const [, l] of els.model.innerHTML.matchAll(/<h([1-6])\b/g)) {
+      assert.ok(+l <= prev + 1, `${slug}: h${l} follows h${prev}`);
+      prev = +l;
+    }
+  }
+});
+
+test("QA-68: the In score tag skips a non-numeric measurement, like scripts/score.mjs", () => {
+  const { ctx } = loadRender("this.evInScore=evInScore;");
+  const row = { part: "overRefusal", benchmark: "B", metric: "M", prev: false };
+  const b = { calc: [{ part: "overRefusal", benchmark: "B", metric: "M" }], meas: [{ ...row, value: null }, { ...row, value: 12 }] };
+  assert.deepEqual([...ctx.evInScore(b)], [false, true]);
 });

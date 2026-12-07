@@ -22,7 +22,7 @@ if(i<0){
   document.getElementById("m-org").textContent=slug?`No model on the board matches “${slug}”. It may have left the top 10.`:"Choose one of the 10 flagship models on the board.";
   main.innerHTML=`<section class="chart-card">
     <div><div class="eyebrow">Not on the board</div><h2 class="chart-title">Open one of the 10 flagship models</h2>
-    <p class="sub" style="margin-top:8px">${slug?`No company slug matches “${esc(slug)}”. `:"No model slug was specified. "}Pick a flagship directly below, or go back to the full leaderboard.</p></div>
+    <p class="sub nf-sub" style="margin-top:8px">${slug?`No company slug matches “${esc(slug)}”. `:"No model slug was specified. "}Pick a flagship directly below, or go back to the full leaderboard.</p></div>
     ${modelDirectory(BOARD)}
     <div><a class="pagelink arrow-l" href="${backHref}">See all 10 models on the leaderboard</a></div>
   </section>`;
@@ -86,9 +86,9 @@ main.innerHTML=`<section class="mtop">
     <dl class="facts">${facts}</dl>
   </section>
   ${modelSwitcher(BOARD,b.slug)}
-  <section class="detail mdetail" id="m-calc">${calcBlock(b)}</section>
+  <section class="detail mdetail" id="m-calc" aria-labelledby="h-calc"><h2 class="sr-only" id="h-calc">Score breakdown</h2>${calcBlock(b)}</section>
   ${modelBenchSummary(BOARD,b)}
-  <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
+  <section class="visual-grid" aria-labelledby="h-field"><h2 class="sr-only" id="h-field">Field comparison</h2>${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
   <section aria-labelledby="h-ev" aria-live="off"><h2 id="h-ev">Evidence</h2>${evFilterBar(b,evf)}<div class="detail mdetail" id="ev-list">${evidence(b,evf)}</div></section>
   ${nav}`;
 wireEvidenceFilter();

@@ -101,6 +101,7 @@ th[aria-sort="descending"],th[aria-sort="ascending"]{color:var(--accent);border-
 [id^="h-"],[id^="card-"],#m-calc,#m-cov,#m-self,#m-inc,#model{scroll-margin-top:24px}
 @media (max-width:720px){.board-main{gap:48px}.reset-sort,.card-anchor{min-height:44px}.reset-sort{padding-inline:12px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#m-org,.nf-sub{overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .empty{padding:28px 24px;color:var(--fg);text-align:center;white-space:normal;background:color-mix(in srgb,var(--hot) 6%,transparent)}
 
