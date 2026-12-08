@@ -1158,3 +1158,16 @@ test("QA-68: the In score tag skips a non-numeric measurement, like scripts/scor
   const b = { calc: [{ part: "overRefusal", benchmark: "B", metric: "M" }], meas: [{ ...row, value: null }, { ...row, value: 12 }] };
   assert.deepEqual([...ctx.evInScore(b)], [false, true]);
 });
+
+test("QA-69: the No rank tier's range label keeps full opacity, so it stays at 4.5:1 or more in the light theme", () => {
+  const css = read("site.css");
+  assert.match(css, /\.tier-row\.is-unranked \.tier-rng\{opacity:1\}/, "the unranked range label must not fade the muted colour");
+  const light = css.match(/@media \(prefers-color-scheme:light\)\{:root\{([^}]*)\}/)[1];
+  const v = name => light.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))[1];
+  const lum = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const [a, b] = [lum(v("muted")), lum(v("surface-solid"))].sort((x, y) => y - x);
+  assert.ok((a + 0.05) / (b + 0.05) >= 4.5, "muted text on the unranked tier head is under 4.5:1");
+});
