@@ -3,6 +3,10 @@
 
 # LLM Karen Leaderboard
 
+<!-- solarity-loc:start -->
+![~3,300 lines of code](.github/badges/lines-of-code.svg)
+<!-- solarity-loc:end -->
+
 Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
 often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.
 
