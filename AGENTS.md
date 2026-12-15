@@ -82,6 +82,7 @@ Tests (`tests/`, `node:test`, no browser): `brand` (attribution, SPDX headers), 
   `.arrow-r` (DESIGN.md Rules; test QA-59).
 - No npm dependencies: Node built-ins only, in the app, the scripts and the tests.
 - Every new `.js`, `.mjs`, `.css` or `.html` file starts with the 2 SPDX lines (`tests/brand.test.mjs`); `data.js` is exempt.
+- Data pages: a page whose list or table can grow past about 20 items ships with every data operation that fits its data: search, filters, sorting, grouping, paging or "show more", a count ("12 of 340"), bulk actions and filter state kept in the address; check this whenever such a page is built or changed.
 
 ## Shipping
 
