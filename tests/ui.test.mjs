@@ -1171,3 +1171,40 @@ test("QA-69: the No rank tier's range label keeps full opacity, so it stays at 4
   const [a, b] = [lum(v("muted")), lum(v("surface-solid"))].sort((x, y) => y - x);
   assert.ok((a + 0.05) / (b + 0.05) >= 4.5, "muted text on the unranked tier head is under 4.5:1");
 });
+
+test("QA-70: no text-bearing rule in site.css fades text below 4.5:1 contrast with opacity < 1", () => {
+  const css = read("site.css");
+  const allowedLowOpacity = new Set([
+    'th[aria-sort="none"] .arr::after',
+    ".sortbtn:hover .arr::after",
+    ".tier-rng",
+  ]);
+  const bad = [];
+  for (const m of css.matchAll(/([^{}@]+)\{([^{}]*opacity\s*:\s*([^;}\s]+)[^{}]*)\}/g)) {
+    const selector = m[1].trim();
+    const val = Number.parseFloat(m[3]);
+    if (Number.isFinite(val) && val < 1 && !allowedLowOpacity.has(selector)) {
+      bad.push(`${selector} (opacity: ${m[3]})`);
+    }
+  }
+  assert.deepEqual(bad, [], `text-fading opacity rules break 4.5:1 contrast: ${bad.join(", ")}`);
+  const light = css.match(/@media \(prefers-color-scheme:light\)\{:root\{([^}]*)\}/)[1];
+  const dark = css.match(/:root\{([^}]*)\}/)[1];
+  const hexOf = (block, name) => block.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))[1];
+  const lum = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (h1, h2) => {
+    const [a, b] = [lum(h1), lum(h2)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  };
+  for (const [theme, block] of [["dark", dark], ["light", light]]) {
+    for (const fg of ["muted", "accent", "hot-ink"]) {
+      for (const bg of ["bg", "bg2", "surface-solid"]) {
+        const cr = ratio(hexOf(block, fg), hexOf(block, bg));
+        assert.ok(cr >= 4.5, `${theme} --${fg} on --${bg} is ${cr.toFixed(2)}:1 (< 4.5:1)`);
+      }
+    }
+  }
+});
