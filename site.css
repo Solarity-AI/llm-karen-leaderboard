@@ -46,8 +46,8 @@ section{display:grid;gap:24px;min-width:0}
 .pod .nm{font-weight:600}
 .pod .md{font-size:.875rem;color:var(--muted)}
 .pod-parts{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
-.pod-cta{font:500 .75rem var(--mono);color:var(--accent);margin-top:4px;opacity:.88}
-a.pod:hover .pod-cta{opacity:1;text-decoration:underline}
+.pod-cta{font:500 .75rem var(--mono);color:var(--accent);margin-top:4px}
+a.pod:hover .pod-cta{text-decoration:underline}
 .lbl{font:500 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 8%,transparent);white-space:nowrap;justify-self:start}
 
 .board{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -59,7 +59,6 @@ tbody tr+tr td,tbody tr+tr th{border-top:1px solid var(--line)}
 tbody tr:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
 .rank{font:500 .875rem var(--mono);color:var(--muted);width:48px;font-variant-numeric:tabular-nums}
 tr.top3 .rank{color:var(--accent)}
-tr.is-unranked-row td{opacity:.88}
 .model{font-weight:600}
 .sub{font-size:.9375rem;line-height:1.55;color:var(--muted);display:block;font-weight:400}
 .board .sub{font-size:.875rem;line-height:1.45}
@@ -126,7 +125,7 @@ details[open] .more-open{display:inline}
 .detail h3{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ev-count{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
 .detail ul{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--muted);max-width:58ch}
-.detail li:has(.tag-prev){opacity:.74}
+.detail li:has(.tag-prev) b{color:var(--muted)}
 .detail li b{color:var(--fg);font-weight:600}
 .tag{font:500 .75rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 6px}
 .tag-scored{color:var(--accent);border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
@@ -260,8 +259,8 @@ main{display:grid;gap:40px;min-width:0}
 .evf-chip small{font-variant-numeric:tabular-nums}
 .evf-chip[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
 .evf-chip[aria-pressed="true"] small{color:var(--accent);font-weight:600}
-.evf-chip:disabled{cursor:default;opacity:.5}
-.evf-chip:disabled:hover{border-color:var(--line);color:var(--fg)}
+.evf-chip:disabled{cursor:default;color:var(--muted);border-style:dashed}
+.evf-chip:disabled:hover{border-color:var(--line);color:var(--muted)}
 .ev-empty{display:grid;justify-items:center;gap:12px;border:1px dashed var(--line);border-radius:14px}
 .ev-empty p{margin:0}
 
@@ -332,7 +331,7 @@ main{display:grid;gap:40px;min-width:0}
 .cov-bench b{display:block;font:600 .875rem/1.25 var(--body);color:var(--fg);margin-top:2px}
 .cov-met{display:block;font:.75rem/1.45 var(--body);color:var(--muted);margin-top:2px}
 .cov-cell{text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums}
-.cov-cell.is-miss{color:var(--muted);opacity:.45;font:.875rem var(--mono)}
+.cov-cell.is-miss{color:var(--muted);font:.875rem var(--mono)}
 .cov-pill{display:inline-block;min-width:34px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;font:600 .75rem/1.25 var(--mono)}
 .cov-raw{display:block;font:.75rem/1.2 var(--mono);color:var(--muted);margin-top:4px}
 
@@ -446,7 +445,6 @@ main{display:grid;gap:40px;min-width:0}
 }
 .mb-list{display:grid;border-top:1px solid var(--line)}
 .mb-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px solid var(--line)}
-.mb-row.is-gap-row{opacity:.82}
 .mb-info{display:grid;gap:2px;min-width:0}
 .mb-info b{font:600 .875rem/1.3 var(--body);color:var(--fg)}
 .mb-stat{display:grid;justify-items:end;gap:4px;flex:0 0 auto;font-variant-numeric:tabular-nums}

@@ -128,6 +128,9 @@
 - QA-66 (S-28, regression): the disabled Condescension sort button reads "Condescension no data yet, not sortable" from its own text: app.js sets no aria-label and drops index.html's "Sort by" one, while sortable buttons keep theirs (#123)
 - QA-67 (S-28, regression): on model.html?m=google, meta and openai every heading is at most 1 level below the one before, starting from the h1 (#124)
 - QA-68 (S-28, regression): evInScore marks a non-numeric measurement not in score and the next numeric row of the same benchmark and metric in score, as scripts/score.mjs does (#125)
+- S-29 (F-1, Common): Visitors in both light and dark themes read podium breakdown links, unranked rows, coverage misses, previous-version evidence rows, gap rows and disabled filter chips at 4.5:1 or higher contrast
+- T-31 (S-29): Remove sub-1.0 text-fading opacity rules in site.css (.pod-cta, tr.is-unranked-row td, .detail li:has(.tag-prev), .evf-chip:disabled, .cov-cell.is-miss, .mb-row.is-gap-row) and add a class-level contrast guard in tests/ui.test.mjs
+- QA-70 (S-29, regression): no text-bearing rule in site.css fades text below 4.5:1 contrast with opacity < 1, and --muted, --accent and --hot-ink stay at 4.5:1 or higher on --bg, --bg2 and --surface-solid in dark and light themes
 
 ## Runs
 
@@ -244,3 +247,9 @@
 | QA-66 | fail (expected) | pass | T-30 |
 | QA-67 | fail (expected) | pass | T-30 |
 | QA-68 | fail (expected) | pass | T-30 |
+
+### Run 2026-12-17-firefox-contrast
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-70 | fail (expected) | pass | T-31 |
