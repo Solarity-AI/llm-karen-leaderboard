@@ -3,14 +3,14 @@
 
 # LLM Karen Leaderboard
 
+**Live demo:** https://solarity-ai.github.io/llm-karen-leaderboard/
+
 <!-- solarity-loc:start -->
 ![~3,300 lines of code](.github/badges/lines-of-code.svg)
 <!-- solarity-loc:end -->
 
-Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
+Which AI wants to speak to your manager? The flagship models of 10 AI companies, ranked by how
 often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.
-
-**Live site:** https://solarity-ai.github.io/llm-karen-leaderboard/
 
 Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/).
 
@@ -18,6 +18,16 @@ Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboa
 
 - **`index.html`**: Top 3 podium, then the sortable 10-flagship table (`?sort=<col>&dir=<asc|desc>` persisted in the URL), then the behavioral tier board (`Full Karen` down to `Chill` + `Unranked`), paired Refusals-vs-Lecturing profile, a closed fold with the `0–100` Karen Score bar chart and the board-average divergence chart (both repeat the table's order), 9-series cross-benchmark coverage matrix, and expandable model cards.
 - **`model.html?m=<slug>`**: One page per flagship with its 10-model quick switcher, step-by-step hand-checkable Karen Score working, shared-benchmark coverage & gap summary, relative divergence and failure-mode profile, and every sourced measurement, self-reported figure, and incident, with a filter by part, source type, in-score status and text kept in the URL (`&part=<overRefusal|preachiness|condescension>&type=<benchmark|self|incident>&score=<in|out>&q=<text>`) and carried to the other model links. "All 10 models" returns to that model's row in the table.
+
+## Start it with 1 command
+
+```
+npm start
+```
+
+It needs Node 22 or later and nothing else, and serves the board at http://localhost:8080. `npm start -- --check` loads every page once and stops.
+
+[What is proven](docs/what-is-proven.md) lists each claim with its test, and what has no proof yet.
 
 ## How scores are made
 
@@ -38,7 +48,7 @@ Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboa
    version) and writes `data/models.json`.
 3. `npm run build`, commit, open a pull request.
 4. Optional: fill `data/karen-test/models.json` with OpenRouter model ids, set `OPENROUTER_API_KEY` and
-   `KAREN_JUDGE_MODEL`, run `npm run karen-test` (costs roughly $5–15), then `npm run build`. If it stops partway, the
+   `KAREN_JUDGE_MODEL`, run `npm run karen-test` (OpenRouter bills your key), then `npm run build`. If it stops partway, the
    finished models are already saved: run it again the same UTC day and it continues with the rest.
 5. Deploy: Actions → Site → Run workflow. It refuses sample data.
 

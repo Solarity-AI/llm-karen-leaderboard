@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
 // SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
-// Serves the site locally with the same files GitHub Pages serves. Run: npm start
+// Serves the site locally with the same files GitHub Pages serves. Run: npm start, or npm start -- --check to load it once and stop
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
@@ -31,5 +31,6 @@ export function siteServer() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8080;
-  siteServer().listen(port, () => console.log(`LLM Karen Leaderboard running at http://localhost:${port}`));
+  if (process.argv.includes("--check")) await (await import("./start-check.mjs")).checkSite(siteServer());
+  else siteServer().listen(port, () => console.log(`LLM Karen Leaderboard running at http://localhost:${port}`));
 }

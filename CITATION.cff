@@ -7,7 +7,7 @@ authors:
     website: "https://solarityai.com"
 repository-code: "https://github.com/Solarity-AI/llm-karen-leaderboard"
 url: "https://solarity-ai.github.io/llm-karen-leaderboard/"
-abstract: "The flagship models of the 10 most popular AI companies, ranked by a Karen Score built from sourced benchmarks of refusals of reasonable requests, unasked lecturing and condescension."
+abstract: "The flagship models of 10 AI companies, ranked by a Karen Score built from sourced benchmarks of refusals of reasonable requests, unasked lecturing and condescension."
 keywords:
   - llm
   - leaderboard

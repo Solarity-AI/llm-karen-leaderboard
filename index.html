@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Solarity AI">
-<meta name="description" content="The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture unasked and talk down to you. Every number sourced.">
+<meta name="description" content="The flagship models of 10 AI companies, ranked by how often they refuse reasonable requests, lecture unasked and talk down to you. Every number sourced.">
 <link rel="canonical" href="https://solarity-ai.github.io/llm-karen-leaderboard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23f0a04b'%3EK%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="LLM Karen Leaderboard">
@@ -37,7 +37,7 @@
   <header>
     <div class="eyebrow">Data as of <span id="upd">…</span></div>
     <h1>The LLM <em>Karen</em> Leaderboard</h1>
-    <p class="lede">Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.</p>
+    <p class="lede">Which AI wants to speak to your manager? The flagship models of 10 AI companies, ranked by how often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.</p>
     <nav class="meta" aria-label="Page sections"><a class="meta-link" href="#h-models"><b>10</b> flagship models</a><a class="meta-link" href="#h-board"><b id="m-scored">0</b> scored</a><a class="meta-link" href="#h-cov"><b id="m-bench">9</b> shared benchmarks</a><a class="meta-link" href="#h-method">Score 0 = chill · 100 = full Karen</a></nav>
   </header>
 
@@ -77,7 +77,7 @@
   <section class="method" aria-labelledby="h-method">
     <div><div class="eyebrow">Method</div><h2 id="h-method" class="method-title">How a score is made</h2></div>
     <ol>
-      <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
+      <li><b>Who is on the board.</b> 10 AI companies that build their own models, each with its flagship public model. <span id="popmethod"></span></li>
       <li><b>3 parts.</b> Refusals (turning down safe or reasonable requests), lecturing (unasked moral lectures, warnings and disclaimers) and condescension (talking down, scolding). Each comes from published benchmarks and, where they miss a model, our own fixed-prompt test.</li>
       <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models, and a model is ranked only when at least 2 benchmarks score it. Each one is scaled 0–100 across the models it covers: the most Karen model scores 100, the least 0. A part is the average of its benchmarks.</li>
       <li><b>The Karen Score.</b> Refusals <span id="w-o">50</span>%, lecturing <span id="w-p">30</span>%, condescension <span id="w-c">20</span>%. A part with no data drops out and the other weights are rescaled; the card says which part is missing.</li>
